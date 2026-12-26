@@ -30,4 +30,3 @@ python run.py --dashboard
 ![process](06_docs/process_diagram.png)
 ![schema](06_docs/schema_diagram.png)
 
-Built with AI assistance (Claude); see section 7 of the report.
