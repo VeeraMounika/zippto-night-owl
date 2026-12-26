@@ -1,0 +1,6 @@
+check,control,free_delivery,p_value
+users (50/50 split),20902.0,21098.0,0.3389
+city mix,,,0.4925
+pre_orders,3.4141,3.4076,0.8257
+pre_gmv,1972.9106,1961.7794,0.5337
+tenure_days,256.5688,253.6172,0.0088

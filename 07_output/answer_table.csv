@@ -1,0 +1,44 @@
+question,title,answer,query
+Q1,Delivered orders after cleaning,"316,981","def q1():
+    return f""{len(done):,}""
+"
+Q2,"Net GMV by city since launch, ranked (Rs)","Bengaluru: 32,123,772, Mumbai: 29,164,027, Gurugram: 17,017,373, Hyderabad: 16,815,853","def q2():
+    net = (since.gmv - since.refund_amount).groupby(since.city).sum()
+    return show(net.sort_values(ascending=False), 0)
+"
+Q3,Night share of orders since launch,16.89%,"def q3():
+    return f""{since.night.mean():.2%}""
+"
+Q4,"Average order value, night and day (Rs)","day: 575.30, night: 475.08","def q4():
+    return show(since.gmv.groupby(period).mean())
+"
+Q5,"On-time %, night and day","day: 66.58, night: 80.31","def q5():
+    return show(since.on_time.astype(float).groupby(period).mean() * 100)
+"
+Q6,"Contribution margin per order, night and day (Rs)","day: 97.17, night: -21.52","def q6():
+    return show(since.margin.groupby(period).mean())
+"
+Q7,City with the most negative night margin (Rs),Hyderabad (-52.14),"def q7():
+    margin = since[since.night].groupby(""city"").margin.mean()
+    return f""{margin.idxmin()} ({margin.min():.2f})""
+"
+Q8,Night repeat rate,85.72%,"def q8():
+    n = since[since.night].groupby(""customer_id"").size()
+    return f""{(n >= 2).mean():.2%}""
+"
+Q9,"Refund rate %, night and day","day: 1.81, night: 2.72","def q9():
+    g = since.groupby(period)[[""refund_amount"", ""gmv""]].sum()
+    return show(g.refund_amount / g.gmv * 100)
+"
+Q10,Duplicate rows removed,"3,702","def q10():
+    return f""{raw.order_id.duplicated().sum():,}""
+"
+Q11,Raw rows stamped in UTC,"102,224","def q11():
+    return f""{raw.created_at.str.endswith('Z').sum():,}""
+"
+Q12,"Night orders per assigned user, and lift","control: 0.6501, free_delivery: 0.7467, lift: 14.85%","def q12():
+    orders = since[since.night].groupby(""experiment_group"").size()
+    rate = orders / users.experiment_group.value_counts()
+    lift = rate[""free_delivery""] / rate[""control""] - 1
+    return f""{show(rate, 4)}, lift: {lift:.2%}""
+"

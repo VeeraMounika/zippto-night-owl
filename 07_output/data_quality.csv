@@ -1,0 +1,7 @@
+issue,rows_affected,fix
+UTC and IST timestamps mixed,102224,added 5h30m to UTC rows
+City spellings,102359,mapped to 4 names
+Duplicate order rows,3702,kept one per order_id
+Test orders,900,removed
+Refunds as negative rows,10005,attached to parent order
+Cancelled orders,8661,left out of delivered metrics

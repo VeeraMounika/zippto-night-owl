@@ -1,0 +1,6 @@
+step,rows,city_names,refund_rows,test_rows
+raw,340249,13,10128,917
+time and city fixed,340249,4,10128,917
+duplicates removed,336547,4,10005,900
+test orders removed,335647,4,10005,0
+refunds attached,325642,4,0,0
